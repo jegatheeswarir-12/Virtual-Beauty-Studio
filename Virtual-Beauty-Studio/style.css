@@ -1,0 +1,226 @@
+:root {
+    --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    --glass-bg: rgba(255, 255, 255, 0.25);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --primary-color: #ff6b6b;
+    --text-color: #2d3436;
+    --panel-bg: rgba(255, 255, 255, 0.8);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+}
+
+body {
+    background: var(--bg-gradient);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    height: 90vh;
+    background: var(--glass-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: #4a4a4a;
+}
+
+header p {
+    font-size: 1rem;
+    color: #666;
+    letter-spacing: 1px;
+}
+
+.studio-layout {
+    display: flex;
+    flex: 1;
+    gap: 24px;
+    overflow: hidden;
+}
+
+.preview-area {
+    flex: 2;
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.video-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.input_video {
+    display: none; /* Hidden, we draw to canvas or use a separate way if needed, but usually we just overlay canvas on top of a visible video. Wait, MediaPipe CameraUtils attaches to a video element. We will make it visible but cover it with canvas or draw video to canvas? Standard way: Video is visible, Canvas is absolute positioned on top. */
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1); /* Mirror effect */
+}
+
+/* Actually, let's make video visible and mirror it */
+video.input_video {
+    display: block;
+}
+
+.output_canvas {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1); /* Mirror to match video */
+}
+
+.spinner {
+    position: absolute;
+    color: white;
+    font-size: 1.2rem;
+    background: rgba(0,0,0,0.5);
+    padding: 10px 20px;
+    border-radius: 20px;
+    z-index: 10;
+}
+
+.controls-overlay {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 16px;
+    z-index: 5;
+}
+
+.icon-btn {
+    background: rgba(255,255,255,0.9);
+    border: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.icon-btn:hover {
+    transform: scale(1.1);
+}
+
+.controls-panel {
+    flex: 1;
+    background: var(--panel-bg);
+    border-radius: 16px;
+    padding: 24px;
+    overflow-y: auto;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+}
+
+.control-group {
+    margin-bottom: 30px;
+}
+
+.control-group h3 {
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 8px;
+}
+
+.color-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.color-swatch {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.color-swatch:hover {
+    transform: scale(1.1);
+}
+
+.color-swatch.active {
+    border-color: #333;
+    transform: scale(1.15);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.9rem;
+    color: #555;
+    gap: 5px;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--primary-color);
+}
+
+.debug-info {
+    font-size: 0.8rem;
+    color: #888;
+    text-align: right;
+    margin-top: auto;
+}
+
+@media (max-width: 768px) {
+    .studio-layout {
+        flex-direction: column;
+    }
+    
+    .container {
+        height: auto;
+        min-height: 100vh;
+        width: 100%;
+        border-radius: 0;
+    }
+    
+    .preview-area {
+        height: 50vh;
+    }
+}

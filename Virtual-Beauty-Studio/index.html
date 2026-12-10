@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Beauty Studio</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- MediaPipe Dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4/face_mesh.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Virtual Beauty Studio</h1>
+            <p> Makeup Trial </p>
+        </header>
+
+        <main class="studio-layout">
+            <div class="preview-area">
+                <div class="video-container">
+                    <video class="input_video"></video>
+                    <canvas class="output_canvas"></canvas>
+                    <div id="loading-spinner" class="spinner">Loading AI Model...</div>
+                </div>
+                <div class="controls-overlay">
+                    <button id="toggle-camera" class="icon-btn" title="Toggle Camera">📷</button>
+                    <button id="toggle-compare" class="icon-btn" title="Hold to Compare">👁️</button>
+                    <button id="take-screenshot" class="icon-btn" title="Save Look">💾</button>
+                </div>
+            </div>
+
+            <aside class="controls-panel">
+                <div class="control-group">
+                    <h3>Lipstick</h3>
+                    <div class="color-options" id="lip-colors">
+                        <!-- Colors inserted by JS -->
+                    </div>
+                    <label>Intensity
+                        <input type="range" id="lip-intensity" min="0" max="1" step="0.1" value="0.7">
+                    </label>
+                </div>
+
+                <div class="control-group">
+                    <h3>Blush</h3>
+                    <div class="color-options" id="blush-colors">
+                        <!-- Colors inserted by JS -->
+                    </div>
+                    <label>Intensity
+                        <input type="range" id="blush-intensity" min="0" max="1" step="0.1" value="0.5">
+                    </label>
+                </div>
+
+                <div class="control-group">
+                    <h3>Eye Shadow</h3>
+                    <div class="color-options" id="eye-colors">
+                        <!-- Colors inserted by JS -->
+                    </div>
+                    <label>Intensity
+                        <input type="range" id="eye-intensity" min="0" max="1" step="0.1" value="0.4">
+                    </label>
+                </div>
+
+                <div class="debug-info">
+                    FPS: <span id="fps-display">0</span>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
